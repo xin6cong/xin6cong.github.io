@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一寸寸插入申鹤_申鹤角色解析与攻略_原神申鹤全攻略</title>
+<meta name="description" content="一寸寸插入申鹤主题站点，深度解析原神申鹤的角色定位、技能机制、武器圣遗物搭配与队伍思路，提供实用配队与养成建议。">
+<meta name="keywords" content="一寸寸插入申鹤,申鹤,原神申鹤,申鹤攻略,申鹤配队">
+<meta name="author" content="申鹤主题站">
+<meta property="og:title" content="一寸寸插入申鹤_申鹤角色解析与攻略">
+<meta property="og:description" content="深入解析原神申鹤的角色定位、技能机制、武器圣遗物与配队思路。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6f8f;
+  --brand-2:#1f4f6b;
+  --accent:#c9a24b;
+  --ink:#1a2530;
+  --ink-2:#44525f;
+  --line:#dbe4ea;
+  --bg:#f5f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(26,37,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;
+}
+.skip:focus{left:1rem;top:1rem;text-decoration:none}
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.5px;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#7fb7cf);
+  color:#fff;display:grid;place-items:center;font-size:.95rem;font-weight:800;
+}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);font-size:.92rem;
+}
+nav.main a:hover,nav.main a:focus{background:#e8f1f6;color:var(--brand-2);text-decoration:none;outline:none}
+nav.main a:focus-visible{box-shadow:0 0 0 3px rgba(47,111,143,.35)}
+.burger{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .8rem;font-size:1rem;cursor:pointer;
+}
+.burger:focus-visible{box-shadow:0 0 0 3px rgba(201,162,75,.6)}
+/* hero */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 80% -10%,rgba(127,183,207,.35),transparent 60%),
+    linear-gradient(160deg,#eef6fa,#f7fbfd 55%,#f3f7f4);
+  border-bottom:1px solid var(--line);
+  padding:3rem 0 2.6rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--brand-2);
+  background:#e2eef5;border-radius:999px;padding:.25rem .8rem;margin-bottom:.9rem;
+}
+h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.3;margin:0 0 .9rem}
+h1 em{font-style:normal;color:var(--brand-2)}
+.lead{color:var(--ink-2);font-size:1.02rem;margin:0 0 1.3rem;max-width:38em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.72rem 1.4rem;border-radius:11px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(47,111,143,.28)}
+.btn-ghost{background:#fff;color:var(--brand-2);border-color:var(--line)}
+.btn-ghost:hover{text-decoration:none;border-color:var(--brand);transform:translateY(-2px)}
+.btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(201,162,75,.55)}
+.hero-figure{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  background:linear-gradient(transparent,rgba(20,35,48,.82));color:#fff;font-size:.88rem;
+}
+.stream{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.stream a{
+  font-size:.85rem;background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .85rem;color:var(--ink-2);
+}
+.stream a:hover{border-color:var(--brand);color:var(--brand-2);text-decoration:none}
+/* sections */
+section{padding:3.2rem 0}
+section:nth-of-type(even){background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:52em;margin-bottom:1.8rem}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);margin:0 0 .6rem;line-height:1.35}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(26,37,48,.12);border-color:#bcd4e0}
+.card p{color:var(--ink-2);margin:.4rem 0 0;font-size:.95rem}
+.card h3 .tag{font-size:.7rem;color:#fff;background:var(--accent);border-radius:6px;padding:.08rem .4rem;margin-left:.4rem;vertical-align:middle}
+.card-fig{border-radius:11px;overflow:hidden;margin-bottom:.9rem;aspect-ratio:16/10}
+.card-fig img{width:100%;height:100%;object-fit:cover}
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.36rem .95rem;font-size:.88rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,111,143,.3)}
+.searchbox{display:flex;gap:.5rem;align-items:center}
+.searchbox input{
+  padding:.5rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.92rem;min-width:12rem;
+  background:#fff;color:var(--ink);
+}
+.searchbox input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,111,143,.16)}
+.empty-note{color:var(--ink-2);font-size:.95rem;padding:.8rem 0}
+/* character panel */
+.panel{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;
+  box-shadow:var(--shadow);
+}
+.panel img{border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1rem 0 0;padding:0;list-style:none}
+.stats li{background:#f2f7fa;border-radius:10px;padding:.6rem .8rem;font-size:.9rem;color:var(--ink-2)}
+.stats b{display:block;color:var(--ink);font-size:1.02rem}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.5rem .9rem;
+  cursor:pointer;font-size:.9rem;color:var(--ink-2);transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-2)}
+.act[aria-pressed="true"]{background:#e8f1f6;border-color:var(--brand);color:var(--brand-2);font-weight:700}
+.act:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(201,162,75,.5)}
+/* faq */
+.faq{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:700;color:var(--ink);list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq summary:hover{background:#f2f7fa}
+.faq summary:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgba(47,111,143,.25)}
+.faq .ans{padding:0 1.2rem 1.1rem;color:var(--ink-2);font-size:.95rem}
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 1.5rem 1.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:-8px;top:.5rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline b{display:block;color:var(--brand-2);font-size:.86rem;letter-spacing:.5px}
+.timeline p{margin:.2rem 0 0;color:var(--ink-2);font-size:.95rem}
+/* quote */
+.quote{
+  background:linear-gradient(135deg,#1f4f6b,#2f6f8f);color:#fff;border-radius:18px;
+  padding:2rem;display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;
+}
+.quote p{margin:0;font-size:1.05rem;line-height:1.9}
+.quote p b{color:#ffe6ad}
+/* footer */
+footer.site{background:#16232d;color:#c3d2dc;padding:2.4rem 0 1.4rem;margin-top:0}
+footer.site a{color:#e6f0f6}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.fgrid h3{color:#fff;font-size:1rem;margin-bottom:.6rem}
+.fgrid ul{list-style:none;margin:0;padding:0;font-size:.92rem;line-height:2}
+.fbottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;
+  font-size:.84rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#9fb3c0;
+}
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#16232d;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:99;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:0 8px 20px rgba(47,111,143,.35);z-index:80;
+}
+#toTop.show{display:block}
+#toTop:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(201,162,75,.6)}
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .panel{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column}
+  nav.main a{padding:.7rem .9rem}
+  .g3,.g2{grid-template-columns:1fr}
+  .quote{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .searchbox input{min-width:0;width:100%}
+  .searchbox{width:100%}
+  .toolbar{flex-direction:column;align-items:stretch}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="#top">
+      <span class="logo-mark">申</span>
+      <span>一寸寸插入申鹤</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navmain" aria-label="展开或收起导航菜单">☰ 菜单</button>
+    <nav class="main" id="navmain" aria-label="主导航">
+      <ul>
+        <li><a href="#intro">角色概览</a></li>
+        <li><a href="#mechanics">技能机制</a></li>
+        <li><a href="#build">养成方案</a></li>
+        <li><a href="#team">配队思路</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">申鹤 · 冰系长柄武器 · 主题站</span>
+        <h1>一寸寸插入<em>申鹤</em>角色解析与养成指南</h1>
+        <p class="lead">围绕「一寸寸插入申鹤」这一主题，我们把申鹤的角色定位、技能倍率、武器圣遗物搭配、队伍协同与实战节奏拆解成可执行的步骤，帮助你把每一次出招的时机、每一个增伤区间都看得清清楚楚。无论你是刚抽到她的新手，还是想把她培养成冰系核心的老玩家，这里都有可以直接照做的方案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#intro">开始了解申鹤</a>
+          <a class="btn btn-ghost" href="#build">查看养成方案</a>
+        </div>
+        <div class="stream">
+          <a href="#mechanics">技能机制</a>
+          <a href="#team">冰系配队</a>
+          <a href="#news">版本动态</a>
+          <a href="#faq">问答汇总</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1478719059408-592965723cbc?auto=format&fit=crop&w=900&q=70" alt="冰雪覆盖的山峰与寒冷色调的氛围，呼应申鹤的冰系气质" loading="lazy" decoding="async">
+        <figcaption>冰封山巅的色调，正是申鹤一贯的清冷气质</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>角色概览：申鹤究竟强在哪里</h2>
+        <p>申鹤是《原神》中以冰元素增益见长的长柄武器角色。她并不靠爆发型伤害取胜，而是通过「冰翎」为队友的冰元素伤害提供稳定的固定数值加成，让队伍中每一位冰系输出都能吃到额外的伤害提升。理解这一点，是读懂「一寸寸插入申鹤」整套打法的起点。</p>
+      </div>
+      <div class="panel">
+        <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?auto=format&fit=crop&w=900&q=70" alt="雪山与雾气中的冷色调风景，象征申鹤冰元素增益的稳定输出环境" loading="lazy" decoding="async">
+        <div>
+          <h3>核心定位：冰系队伍的增伤引擎</h3>
+          <p>申鹤的价值集中在两件事上：一是把攻击力属性转化为全队的冰元素伤害提升，二是通过元素战技的冰翎机制，让队伍在短时间内连续打出更高的单段伤害。她的充能节拍、羽毛层数管理和站位选择，决定了整支冰队的输出上限。相比单纯堆叠暴击爆伤，申鹤更考验玩家对时间轴的把控能力。</p>
+          <p>在实战中，申鹤常常作为「起手—增益—输出—收尾」节奏中的关键一环。只要让冰翎在队友的爆发窗口内生效，就能把一些原本偏软的单段攻击抬升到可观的数值。这也是为什么她在多冰队伍、速切队伍中都有着稳定的位置。</p>
+          <ul class="stats">
+            <li><b>冰元素</b>元素属性</li>
+            <li><b>长柄武器</b>武器类型</li>
+            <li><b>增伤 / 辅助</b>功能定位</li>
+            <li><b>攻击力</b>核心属性</li>
+          </ul>
+          <div class="actions">
+            <button class="act" id="likeBtn" aria-pressed="false">♡ 点赞 <span id="likeCount">128</span></button>
+            <button class="act" id="favBtn" aria-pressed="false">☆ 收藏</button>
+            <button class="act" id="copyBtn">复制链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mechanics">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>技能机制拆解：冰翎与增伤区间的配合</h2>
+        <p>把申鹤的技能拆开来看，逻辑其实很清晰：元素战技负责「给队友加一次性的冰伤提升」，元素爆发负责「减冰抗与提供持续环境」。两段技能如何衔接，直接决定一轮循环里能插入多少次有效增益。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="星空下的雪山剪影，对应申鹤元素战技释放时的冷光氛围" loading="lazy" decoding="async"></div>
+          <h3>元素战技 · 冰翎<span class="tag">核心</span></h3>
+          <p>释放后为队伍角色附加冰翎，使其冰元素伤害按申鹤攻击力的一定比例提升，触发次数有限。点按与长按在覆盖范围和持续时间上有差异，速切队更偏点按，站场输出则可以考虑长按铺开。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?auto=format&fit=crop&w=700&q=70" alt="冰冻纹理与寒霜细节，表现申鹤元素爆发的减抗领域" loading="lazy" decoding="async"></div>
+          <h3>元素爆发 · 领域减抗</h3>
+          <p>在范围内持续造成冰元素伤害并降低敌人的冰元素抗性。减抗本身就是稀有的独立乘区，配合冰翎的固定加成，能让队伍整体的冰伤曲线明显抬升，值得优先保证循环。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1547754980-3df97fed72a8?auto=format&fit=crop&w=700&q=70" alt="冷冽雪地上的光影，示意申鹤普攻与重击的节奏感" loading="lazy" decoding="async"></div>
+          <h3>普通攻击与节奏控制</h3>
+          <p>申鹤自身普攻并非主要输出手段，但收尾时的补刀与站位调整会影响到冰翎是否被浪费。留出半秒的观察窗口，确认队友增益窗口，再决定是否补一次普攻，是提升整体效率的小技巧。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1454789548928-9efd52dc4031?auto=format&fit=crop&w=700&q=70" alt="夜空中的银河，象征申鹤元素充能循环的稳定安排" loading="lazy" decoding="async"></div>
+          <h3>元素充能管理</h3>
+          <p>为了让大招稳定保持全覆盖，充能效率往往需要达到一个安全区间。双冰共鸣、充能武器以及队友的球循环都会影响这一数值，建议按队伍实际球量做微调。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=700&q=70" alt="深色天空下的星光，对应申鹤技能循环的时间轴设计" loading="lazy" decoding="async"></div>
+          <h3>时间轴与增益窗口</h3>
+          <p>理想循环是「先开领域减抗，再补冰翎，最后让主输出在窗口内打完」。如果顺序颠倒，冰翎很容易在非爆发期被消耗掉，造成固定加成的浪费。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1515471209610-eb2e42e1c9f4?auto=format&fit=crop&w=700&q=70" alt="清晨雪林中的光束，对应申鹤在队伍中提供的光环式增益" loading="lazy" decoding="async"></div>
+          <h3>命之座与成长路线</h3>
+          <p>不同命座对冰翎层数、战技频率与领域覆盖的提升各不相同。低命阶段建议先把充能与攻击力打牢，高命阶段再考虑输出与覆盖的进一步堆叠。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="build">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>养成方案：武器、圣遗物与属性优先级</h2>
+        <p>申鹤的养成思路可以用一句话概括：攻击力尽量拉高，充能够用即可。下面按照不同预算与队伍需求，给出几套可以直接落地的配置，并支持关键词筛选。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="按类型筛选养成方案">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="weapon" aria-pressed="false">武器</button>
+          <button class="chip" data-filter="artifact" aria-pressed="false">圣遗物</button>
+          <button class="chip" data-filter="stat" aria-pressed="false">属性</button>
+        </div>
+        <div class="searchbox">
+          <label for="q" style="font-size:.9rem;color:var(--ink-2)">筛选：</label>
+          <input id="q" type="search" placeholder="输入武器或套装关键词" autocomplete="off">
+        </div>
+      </div>
+      <div class="grid g2" id="buildGrid">
+        <article class="card" data-type="weapon">
+          <h3>充能向长柄武器</h3>
+          <p>优先保证元素爆发覆盖率，在低命阶段尤其重要。充能副属性可以弥补双冰之外的球量缺口，让减抗领域尽可能不掉。</p>
+        </article>
+        <article class="card" data-type="weapon">
+          <h3>攻击力向长柄武器</h3>
+          <p>如果队伍充能充裕，攻击力副属性会让冰翎的固定加成更高。适合爆发窗口集中的速切阵容，收益更直观。</p>
+        </article>
+        <article class="card" data-type="artifact">
+          <h3>宗室四件套</h3>
+          <p>开大后为全队提供攻击力加成，与申鹤自身依赖攻击力的机制高度契合，是通用性很强的选择。</p>
+        </article>
+        <article class="card" data-type="artifact">
+          <h3>冰风 / 属性散搭</h3>
+          <p>在需要平衡充能与属性时，可以采用散搭思路，把关键部位留给主属性更合适的单件，追求实用而非教条。</p>
+        </article>
+        <article class="card" data-type="stat">
+          <h3>时之沙：攻击力或充能</h3>
+          <p>队伍球量不足时选充能，能保证循环时选攻击力。两者之间没有绝对答案，取决于你队伍的实际节奏。</p>
+        </article>
+        <article class="card" data-type="stat">
+          <h3>杯与头：攻击力优先</h3>
+          <p>冰翎的加成看的是申鹤面板攻击力，因此攻击力百分比通常优于双暴。头冠位置同样可以优先考虑攻击力，除非副属性明显更好。</p>
+        </article>
+        <article class="card" data-type="stat">
+          <h3>副词条优先级</h3>
+          <p>攻击力百分比 ≈ 充能效率 ＞ 暴击 ＞ 暴伤。先把核心属性堆稳，再考虑伤害上限，是更省资源的路子。</p>
+        </article>
+        <article class="card" data-type="artifact">
+          <h3>性价比过渡方案</h3>
+          <p>主属性正确、副词条有两到三条有效词条即可先用，不必一开始就追求满词条。把资源留给关键等级和天赋提升，收益更稳。</p>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote" hidden>没有匹配的方案，换个关键词试试，比如「充能」「宗室」「攻击力」。</p>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>配队思路：让冰翎落在最需要的地方</h2>
+        <p>申鹤属于「乘阵容之势」的角色，队友越集中、爆发窗口越紧凑，她的价值就越高。以下三种方向覆盖了当前常见的玩法取向，可以作为组队时的参考框架。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=700&q=70" alt="林间阳光穿过树枝的画面，象征队伍协同带来的增益叠加" loading="lazy" decoding="async"></div>
+          <h3>双冰速切</h3>
+          <p>申鹤与另一名冰系输出轮流上场，利用冰翎窗口集中爆发，再借助减抗领域放大单段伤害。节奏快、上手门槛低，适合日常刷本与挑战。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=70" alt="高山雪岭的层叠山脊，对应多冰体系中冰伤曲线的层层叠加" loading="lazy" decoding="async"></div>
+          <h3>多冰阵容</h3>
+          <p>队伍里冰元素角色越多，冰翎与减抗的收益就越被放大。关键在于分配好谁吃增益、谁负责挂元素，避免抢同一段时间窗口。</p>
+        </article>
+        <article class="card">
+          <div class="card-fig"><img src="https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=700&q=70" alt="雪原上延伸的道路，对应申鹤在长流程战斗中的持续支援" loading="lazy" decoding="async"></div>
+          <h3>冻结与控制体系</h3>
+          <p>配合水元素形成冻结，让敌人无法行动，从而为申鹤的领域覆盖争取更宽裕的时间。控制到位时，减抗和冰翎的利用率都会明显提高。</p>
+        </article>
+      </div>
+      <div class="quote" style="margin-top:1.8rem">
+        <p><b>实战提示：</b>在「一寸寸插入申鹤」的节奏里，最容易被忽视的是增益的<b>顺序</b>而不是强度。先铺减抗领域，再补冰翎，最后把爆发留给主输出，一轮循环能多挤出一次有效加成。</p>
+        <a class="btn btn-ghost" href="#faq">查看问答</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>动态资讯：版本环境与思路更新</h2>
+        <p>随着版本环境变化，申鹤的武器选择与队伍搭配也会随之调整。以下时间线整理了近期与申鹤相关的思路变化，供组队与养成时参考。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <b>2026 年 12 月 · 环境观察</b>
+          <p>多冰体系的出场率保持稳定，减抗领域的独立性让它依旧具备不可替代的价值。社区讨论的重点从「要不要练」转向「如何精确对齐时间轴」。</p>
+        </li>
+        <li>
+          <b>2026 年 10 月 · 装备讨论</b>
+          <p>攻击力与充能的取舍再次成为热点。多数反馈指出，在双冰队伍中适当降低充能、提高攻击力，配合队友的量产能量球，整体手感会更顺。</p>
+        </li>
+        <li>
+          <b>2026 年 8 月 · 玩法整理</b>
+          <p>速切与冻结两条路线被反复对比。速切更适合短爆发场景，冻结则在敌人数量多、移动频繁的场合更稳妥，二者并不冲突。</p>
+        </li>
+        <li>
+          <b>2026 年 6 月 · 新手向建议</b>
+          <p>针对刚获得申鹤的玩家，建议先把天赋与关键等级补足，再逐步优化圣遗物副词条，避免在过渡期投入过多资源。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>常见问题：关于申鹤的十个细节</h2>
+        <p>以下是玩家在「一寸寸插入申鹤」相关讨论中最常提出的问题，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>申鹤必须堆充能吗？</summary>
+          <div class="ans">不一定。充能的作用是保证元素爆发覆盖率。如果队伍内有稳定的能量球来源，可以适当降低充能、把词条让给攻击力；反之则建议留出更充裕的充能词条。</div>
+        </details>
+        <details>
+          <summary>冰翎给几个人吃最划算？</summary>
+          <div class="ans">重点不是人数，而是窗口。让冰翎在队友的爆发阶段被消耗掉，价值最高。如果短时间内多名角色同时出手，也可能出现层数被平摊的情况，需要提前排好顺序。</div>
+        </details>
+        <details>
+          <summary>圣遗物一定要四件套吗？</summary>
+          <div class="ans">不必死守四件套。主属性正确、有效副词条足够时，散搭同样能有不错的表现。宗室四件套的优势在于额外的全队攻击力加成，属于通用性较强的选择。</div>
+        </details>
+        <details>
+          <summary>申鹤可以站场输出吗？</summary>
+          <div class="ans">可以，但不是她的主流定位。申鹤的普攻倍率并不突出，站场更多出现在玩法探索中。常规战斗中，让她承担增益与减抗职责，整体效率更高。</div>
+        </details>
+        <details>
+          <summary>减抗领域和冰翎的先后顺序？</summary>
+          <div class="ans">一般建议先释放领域建立减抗，再补冰翎，让主输出在两者同时生效的窗口里完成爆发。顺序颠倒时，固定加成容易被非爆发期消耗。</div>
+        </details>
+        <details>
+          <summary>没有第二个冰系角色怎么办？</summary>
+          <div class="ans">双冰共鸣能带来额外便利，但并非必需。若队伍缺少第二冰系，可以通过充能词条与队友的能量产出来补偿，同时更注意增益窗口的安排，避免冰翎浪费。</div>
+        </details>
+        <details>
+          <summary>天赋优先升级哪些？</summary>
+          <div class="ans">元素战技与元素爆发是核心，建议优先提升。普攻在非站场玩法中优先级最低，可以在资源宽裕时再补。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>一寸寸插入申鹤</h3>
+        <p style="font-size:.92rem;margin:0">专注申鹤角色解析、技能机制与配队思路的主题站点，帮助玩家在每一次出招中稳稳抓住增益窗口。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#intro">角色概览</a></li>
+          <li><a href="#mechanics">技能机制</a></li>
+          <li><a href="#build">养成方案</a></li>
+          <li><a href="#team">配队思路</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbottom">
+      <span>© 2026 一寸寸插入申鹤 主题站 · 内容为玩家向整理</span>
+      <span>页面更新：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('navmain');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast=document.getElementById('toast'),timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  var likeBtn=document.getElementById('likeBtn');
+  var likeCount=document.getElementById('likeCount');
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.getAttribute('aria-pressed')==='true';
+    likeBtn.setAttribute('aria-pressed',on?'false':'true');
+    likeCount.textContent=on?(parseInt(likeCount.textContent,10)-1):(parseInt(likeCount.textContent,10)+1);
+    likeBtn.firstChild.nodeValue=on?'♡ 点赞 ':'♥ 已赞 ';
+    showToast(on?'已取消点赞':'感谢你的点赞');
+  });
+
+  var favBtn=document.getElementById('favBtn');
+  favBtn.addEventListener('click',function(){
+    var on=favBtn.getAttribute('aria-pressed')==='true';
+    favBtn.setAttribute('aria-pressed',on?'false':'true');
+    favBtn.textContent=on?'☆ 收藏':'★ 已收藏';
+    showToast(on?'已取消收藏':'已加入收藏');
+  });
+
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动复制');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(e){showToast('复制失败，请手动复制');}
+      document.body.removeChild(t);
+    }
+  });
+
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#buildGrid .card');
+  var q=document.getElementById('q');
+  var note=document.getElementById('emptyNote');
+  var active='all';
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(c){
+      var type=c.getAttribute('data-type');
+      var text=c.textContent.toLowerCase();
+      var okType=(active==='all'||type===active);
+      var okKw=(!kw||text.indexOf(kw)>-1);
+      var show=okType&&okKw;
+      c.style.display=show?'':'none';
+      if(show)shown++;
+    });
+    note.hidden=shown>0;
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      ch.setAttribute('aria-pressed','true');
+      active=ch.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input',apply);
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>500){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"一寸寸插入申鹤",
+  "url":"https://example.com/shenhe",
+  "description":"深入解析原神申鹤的角色定位、技能机制、武器圣遗物与配队思路。",
+  "inLanguage":"zh-CN",
+  "about":{
+    "@type":"Thing",
+    "name":"申鹤",
+    "description":"原神中冰元素长柄武器角色，提供冰元素增伤与减抗支持。"
+  }
+}
+</script>
+</body>
+            </html>
